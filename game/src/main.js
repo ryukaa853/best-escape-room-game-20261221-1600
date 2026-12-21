@@ -89,7 +89,7 @@ function renderLocks() {
   const n = locksOpen(state);
   $("progress-fill").style.width = `${(n / 3) * 100}%`;
   $("progress-text").textContent = allLocksOpen(state)
-    ? "All 3 locks open — click the door!" : `${n} of 3 locks open`;
+    ? "All 3 locks open — click the door, or press Enter!" : `${n} of 3 locks open`;
 }
 
 function renderDials() {
@@ -382,6 +382,11 @@ $("again-btn").addEventListener("click", restart);
 
 document.addEventListener("keydown", (ev) => {
   if (ev.key === "h" || ev.key === "H") { $("hint-btn").click(); return; }
+  if (ev.key === "Enter" && allLocksOpen(state) && !state.escaped) {
+    bump();
+    escape();
+    return;
+  }
   if (ev.key === "Escape") { showPanel("default"); return; }
   if (!$("panel-keypad").hidden && /^[0-9]$/.test(ev.key)) { bump(); pressKey(ev.key); return; }
   if (!$("panel-keypad").hidden && ev.key === "Enter") { bump(); submitCode(); return; }

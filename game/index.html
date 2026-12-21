@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mothlight Conservatory — a one-room escape</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦋</text></svg>">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header id="hud">
+  <div class="brand">
+    <div class="moth-mark" aria-hidden="true">✦</div>
+    <div>
+      <h1>THE MOTHLIGHT CONSERVATORY</h1>
+      <p>One room &middot; three locks &middot; escape before dawn</p>
+    </div>
+  </div>
+  <div class="hud-stats">
+    <div class="stat"><span>TIME</span><strong id="timer">00:00</strong></div>
+    <div class="stat"><span>MOVES</span><strong id="moves">0</strong></div>
+    <button id="hint-btn" type="button">💡 Hint <kbd>H</kbd></button>
+    <button id="sound-btn" type="button" aria-label="Toggle sound">♪ Sound</button>
+    <button id="restart-btn" type="button">↺ Restart</button>
+  </div>
+</header>
+
+<main id="stage">
+  <section id="room-wrap" aria-label="The conservatory room. Click objects to inspect them.">
+    <div id="room"></div>
+    <div id="tooltip" hidden></div>
+    <div id="win-banner" hidden>
+      <div class="win-card">
+        <div class="win-moths" aria-hidden="true">✦ ✦ ✦</div>
+        <h2>YOU ESCAPED!</h2>
+        <p id="win-line">The moths pour out into the blue hour with you.</p>
+        <p id="win-stats"></p>
+        <button id="again-btn" type="button">Play again</button>
+      </div>
+    </div>
+  </section>
+
+  <aside id="rail">
+    <section class="rail-card" id="objective-card">
+      <h2>OBJECTIVE — OPEN THE DOOR</h2>
+      <ul id="lock-list">
+        <li id="lock-padlock"><span class="lock-dot"></span><b>Lock 1 · Padlock</b><em>needs a silver key</em></li>
+        <li id="lock-keypad"><span class="lock-dot"></span><b>Lock 2 · Keypad</b><em>needs a 4-digit code</em></li>
+        <li id="lock-dial"><span class="lock-dot"></span><b>Lock 3 · Symbol dials</b><em>rusty — and out of order</em></li>
+      </ul>
+      <div id="progress"><div id="progress-fill"></div></div>
+      <p id="progress-text">0 of 3 locks open</p>
+    </section>
+
+    <section class="rail-card" id="message-card">
+      <h2 id="message-title">Locked in at midnight</h2>
+      <p id="message">Rain on the glass, moths at the lamps, and a door with three locks.
+      Search the room — everything you need is already in plain sight.
+      Click objects to inspect them; keys <kbd>1</kbd>–<kbd>6</kbd> select inventory.</p>
+    </section>
+
+    <section class="rail-card" id="panel-card">
+      <div id="panel-default">
+        <h2>INSPECT</h2>
+        <p>Try the fern, the glass cabinet, the winch, the clock —
+        and the three locks on the door itself.</p>
+        <div class="quick-row">
+          <button type="button" data-open-panel="keypad">⌨ Keypad</button>
+          <button type="button" data-open-panel="dial">◎ Dials</button>
+          <button type="button" data-open-panel="clue">☾ Clues</button>
+        </div>
+      </div>
+
+      <div id="panel-keypad" hidden>
+        <h2>LOCK 2 · DOOR KEYPAD</h2>
+        <div id="keypad-display" aria-live="polite">____</div>
+        <div id="keypad-grid"></div>
+        <div class="quick-row">
+          <button type="button" id="keypad-clear">Clear</button>
+          <button type="button" id="keypad-enter" class="primary">Enter ⏎</button>
+        </div>
+        <p class="panel-note">Four digits. The room itself remembers them.</p>
+      </div>
+
+      <div id="panel-dial" hidden>
+        <h2>LOCK 3 · SYMBOL DIALS</h2>
+        <div id="dial-row"></div>
+        <p class="panel-note" id="dial-note">The dials are rusted stiff. They will not turn dry.</p>
+        <div class="quick-row">
+          <button type="button" id="dial-oil">🫗 Oil the dials</button>
+          <button type="button" id="dial-check" class="primary">Try the dials</button>
+        </div>
+      </div>
+
+      <div id="panel-clue" hidden>
+        <h2>CLUES IN PLAIN SIGHT</h2>
+        <ul class="clue-list">
+          <li>🕰 The wall clock stopped at <b>7:42</b>.</li>
+          <li>☾ The moon chart counts <b>9 moons</b>.</li>
+          <li>🌱 The tapestry grows <b>SEED → SPROUT → BLOOM</b>.</li>
+        </ul>
+        <p class="panel-note" id="note-line">A gardener's note would say how these fit together.</p>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<footer id="inventory-bar">
+  <div class="inv-label">🎒<span>INVENTORY</span><small>what you have found</small></div>
+  <div id="inventory" role="list" aria-label="Inventory"></div>
+  <div id="selected-line">Nothing selected — click an item, then use it on the room.</div>
+</footer>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

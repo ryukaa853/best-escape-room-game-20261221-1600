@@ -1,0 +1,168 @@
+/* The Mothlight Conservatory — layout, HUD, rail panels and inventory.
+   Palette: deep teal night, warm amber lamplight, brass and leaf green. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background: radial-gradient(1200px 700px at 38% 30%, #173b3a 0%, #0b2226 55%, #061418 100%);
+  color: #f3e9d2;
+  display: flex; flex-direction: column;
+}
+button {
+  font: inherit; cursor: pointer; color: #f3e9d2;
+  background: linear-gradient(#2b554e, #1d3f3a);
+  border: 1px solid #c9a24d88; border-radius: 9px; padding: 7px 12px;
+  box-shadow: 0 2px 0 #0009, inset 0 1px 0 #ffffff2a;
+}
+button:hover { filter: brightness(1.18); }
+button:active { transform: translateY(1px); }
+button.primary { background: linear-gradient(#d9a441, #a9761f); color: #231603; font-weight: bold; }
+kbd {
+  font-family: ui-monospace, monospace; font-size: 11px; padding: 1px 5px;
+  border: 1px solid #c9a24d99; border-bottom-width: 2px; border-radius: 4px; background: #0007;
+}
+
+/* ---------- header HUD ---------- */
+#hud {
+  height: 62px; flex: 0 0 62px; display: flex; align-items: center;
+  justify-content: space-between; padding: 6px 16px; gap: 16px;
+  background: linear-gradient(#102e2c, #0a1f22); border-bottom: 2px solid #c9a24d;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.moth-mark {
+  width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 24px; color: #ffd97a; border: 2px solid #c9a24d;
+  background: radial-gradient(circle at 50% 38%, #3d6b5a, #122e2b 72%);
+  box-shadow: 0 0 18px #ffb84d66;
+}
+.brand h1 { margin: 0; font-size: 25px; letter-spacing: 2.5px; color: #ffe9b0; white-space: nowrap;
+  text-shadow: 0 2px 0 #000, 0 0 22px #ffb84d55; }
+.brand p { margin: 1px 0 0; font-size: 13.5px; letter-spacing: 1.6px; color: #bfe3cf; text-transform: uppercase; }
+.hud-stats { display: flex; align-items: center; gap: 10px; }
+.stat { text-align: center; padding: 3px 12px; border: 1px solid #c9a24d66; border-radius: 9px; background: #0006; }
+.stat span { display: block; font-size: 10px; letter-spacing: 2px; color: #9fd8bd; }
+.stat strong { font-size: 19px; color: #ffe9b0; font-variant-numeric: tabular-nums; }
+
+/* ---------- stage: room + rail ---------- */
+#stage { flex: 1; display: flex; min-height: 0; }
+#room-wrap { position: relative; flex: 1; min-width: 0; }
+#room, #room svg { width: 100%; height: 100%; display: block; }
+#tooltip {
+  position: absolute; pointer-events: none; z-index: 5; padding: 4px 10px;
+  background: #08181bd9; border: 1px solid #ffd97a; border-radius: 999px;
+  font-size: 14px; letter-spacing: .4px; color: #ffe9b0; white-space: nowrap;
+}
+.hotspot { cursor: pointer; }
+.hotspot .hit { fill: transparent; }
+.hotspot:hover .hit, .hotspot:focus .hit { fill: #ffd97a22; stroke: #ffd97a; stroke-width: 2.5; stroke-dasharray: 7 5; }
+.hotspot .plaque { opacity: .92; }
+.hotspot:hover .plaque { opacity: 1; }
+@keyframes mothFloat { 0%,100% { transform: translate(0,0); } 50% { transform: translate(7px,-11px); } }
+.moth { animation: mothFloat 3.6s ease-in-out infinite; }
+.moth.slow { animation-duration: 5.2s; }
+@keyframes lampFlicker { 0%,100% { opacity: .85; } 48% { opacity: 1; } 52% { opacity: .72; } 56% { opacity: .96; } }
+.lamp-glow { animation: lampFlicker 4.4s ease-in-out infinite; }
+@keyframes keyGlint { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+.glint { animation: keyGlint 1.8s ease-in-out infinite; }
+#basket { transition: transform 1.1s cubic-bezier(.3,1.4,.5,1); transform-box: fill-box; }
+#cabinet-door { transition: transform .8s ease; transform-origin: 196px 300px; }
+#cabinet-door.open { transform: perspective(600px) rotateY(-58deg); }
+.lock-plate .shackle { transition: transform .5s ease; transform-box: fill-box; transform-origin: 12% 100%; }
+.lock-plate.open .shackle { transform: translateY(-7px) rotate(-24deg); }
+.lock-plate .status-light { fill: #ff5a4d; }
+.lock-plate.open .status-light { fill: #53e08a; }
+.chain { transition: opacity .6s ease; }
+.chain.gone { opacity: 0; }
+
+#rail {
+  flex: 0 0 348px; display: flex; flex-direction: column; gap: 10px;
+  padding: 12px; overflow: hidden;
+  background: linear-gradient(#0e2a2c, #081b1f); border-left: 2px solid #c9a24d;
+}
+.rail-card {
+  border: 1px solid #c9a24d77; border-radius: 13px; padding: 11px 14px;
+  background: linear-gradient(#173d3a, #102c2e); box-shadow: inset 0 1px 0 #ffffff22, 0 4px 14px #0008;
+}
+.rail-card h2 { margin: 0 0 8px; font-size: 15px; letter-spacing: 1.8px; color: #ffd97a; }
+#lock-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+#lock-list li { display: flex; align-items: baseline; gap: 8px; font-size: 16.5px; }
+#lock-list em { color: #a9cdb8; font-size: 13.5px; margin-left: auto; text-align: right; }
+.lock-dot { width: 13px; height: 13px; border-radius: 50%; flex: 0 0 13px; align-self: center;
+  background: #ff5a4d; box-shadow: 0 0 9px #ff5a4d; border: 2px solid #0008; }
+#lock-list li.open .lock-dot { background: #53e08a; box-shadow: 0 0 10px #53e08a; }
+#lock-list li.open b { color: #aef0c4; }
+#progress { height: 11px; border-radius: 99px; background: #0009; border: 1px solid #c9a24d66; margin-top: 10px; overflow: hidden; }
+#progress-fill { height: 100%; width: 0%; border-radius: 99px; transition: width .6s ease;
+  background: linear-gradient(90deg, #2e9e63, #8fe388, #ffd97a); }
+#progress-text { margin: 5px 0 0; font-size: 13.5px; color: #bfe3cf; letter-spacing: .6px; }
+#message-card { flex: 0 0 auto; }
+#message-title { color: #ffe9b0; }
+#message { margin: 0; font-size: 16px; line-height: 1.42; color: #f6ecd4; }
+#panel-card { flex: 1; min-height: 0; }
+#panel-card p { font-size: 15.5px; line-height: 1.4; margin: 6px 0; }
+.panel-note { color: #a9cdb8; font-style: italic; }
+.quick-row { display: flex; gap: 8px; margin-top: 7px; flex-wrap: wrap; }
+.quick-row button { flex: 1; font-size: 15.5px; padding: 9px 6px; }
+.clue-list { margin: 0; padding-left: 4px; list-style: none; display: grid; gap: 9px; font-size: 16.5px; }
+.clue-list b { color: #ffd97a; }
+
+/* keypad + dial panels */
+#keypad-display {
+  font-family: ui-monospace, monospace; font-size: 31px; letter-spacing: 12px; text-align: center;
+  padding: 2px 0 2px 12px; border-radius: 10px; color: #8fe388;
+  background: #04140bd9; border: 2px solid #2e9e63; text-shadow: 0 0 12px #53e08a99;
+}
+#keypad-display.bad { color: #ff7a6b; border-color: #ff5a4d; }
+#keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 7px; }
+#keypad-grid button { font-size: 19px; padding: 4px 0; font-family: ui-monospace, monospace;
+  background: linear-gradient(#3a4a52, #22303a); }
+#dial-row { display: flex; gap: 12px; justify-content: center; margin: 8px 0 4px; }
+.dial {
+  width: 88px; height: 92px; border-radius: 14px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2px; padding: 6px 2px;
+  background: radial-gradient(circle at 50% 34%, #6d5320, #3a2c10 74%); border: 2px solid #c9a24d;
+}
+.dial .dial-icon { font-size: 40px; line-height: 1; filter: drop-shadow(0 3px 3px #000a); }
+.dial .dial-name { font-size: 13px; letter-spacing: 2px; color: #ffe9b0; }
+.dial .dial-arrow { font-size: 12px; color: #ffd97a; }
+
+/* ---------- inventory footer ---------- */
+#inventory-bar {
+  flex: 0 0 96px; display: flex; align-items: center; gap: 14px; padding: 9px 16px;
+  background: linear-gradient(#0a1f22, #102e2c); border-top: 2px solid #c9a24d;
+}
+.inv-label { display: flex; flex-direction: column; align-items: center; font-size: 24px; min-width: 118px; }
+.inv-label span { font-size: 15px; letter-spacing: 2.4px; color: #ffd97a; font-weight: bold; }
+.inv-label small { font-size: 11.5px; color: #9fd8bd; letter-spacing: .8px; }
+#inventory { display: flex; gap: 10px; }
+.slot {
+  width: 104px; height: 78px; border-radius: 12px; position: relative;
+  border: 2px dashed #c9a24d55; background: #0007;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  color: #7fa08d; font-size: 12.5px; letter-spacing: .5px;
+}
+.slot.filled { border-style: solid; border-color: #c9a24d; color: #f3e9d2;
+  background: linear-gradient(#2b554e, #17352f); cursor: pointer; box-shadow: 0 3px 10px #000a; }
+.slot.filled:hover { filter: brightness(1.2); }
+.slot.selected { outline: 3px solid #ffd97a; outline-offset: 1px; }
+.slot .item-icon { font-size: 34px; line-height: 1.05; filter: drop-shadow(0 3px 3px #000b); }
+.slot .item-name { font-size: 13.5px; font-weight: bold; text-align: center; padding: 0 3px; }
+.slot .slot-key { position: absolute; top: 3px; left: 6px; font-size: 10.5px; color: #ffd97acc;
+  font-family: ui-monospace, monospace; }
+#selected-line { flex: 1; font-size: 15.5px; color: #bfe3cf; font-style: italic; line-height: 1.35; }
+
+/* ---------- win banner ---------- */
+#win-banner { position: absolute; inset: 0; display: grid; place-items: center; z-index: 6;
+  background: radial-gradient(640px 420px at 50% 46%, #ffd97a30, #04141acc 72%); }
+#win-banner[hidden] { display: none; }
+.win-card { text-align: center; padding: 30px 52px; border-radius: 20px;
+  background: linear-gradient(#1d4a42ee, #0e2c2af2); border: 2px solid #ffd97a;
+  box-shadow: 0 24px 60px #000d, 0 0 44px #ffb84d55; }
+.win-moths { font-size: 26px; color: #ffd97a; letter-spacing: 14px; }
+.win-card h2 { margin: 6px 0; font-size: 52px; letter-spacing: 4px; color: #ffe9b0; text-shadow: 0 3px 0 #000; }
+.win-card p { margin: 6px 0; font-size: 18px; }
+#win-stats { color: #aef0c4; font-variant-numeric: tabular-nums; }
+#again-btn { margin-top: 12px; font-size: 19px; padding: 11px 30px;
+  background: linear-gradient(#d9a441, #a9761f); color: #231603; font-weight: bold; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 900px) { #rail { flex-basis: 290px; } .brand h1 { font-size: 19px; } .slot { width: 84px; } }
